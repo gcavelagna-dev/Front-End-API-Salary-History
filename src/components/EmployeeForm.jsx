@@ -1,0 +1,97 @@
+import { useState } from 'react'
+import Modal from './Modal'
+
+const emptyForm = { name: '', email: '', wage: '', jobRole: '' }
+
+export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
+  const isEdit = Boolean(employee)
+  const [values, setValues] = useState(() =>
+    employee
+      ? {
+        name: employee.name || '',
+        email: employee.email || '',
+        wage: employee.wage != null ? String(employee.wage) : '',
+        jobRole: employee.jobRole || '',
+      }
+      : emptyForm,
+  )
+  const update = (field) => (event) => {
+    setValues((current) => ({ ...current, [field]: event.target.value }))
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    onSubmit({
+      name: values.name,
+      email: values.email,
+      wage: Number(values.wage),
+      jobRole: values.jobRole,
+    })
+  }
+
+  return (
+    <Modal
+      title={isEdit ? 'Edit employee' : 'Add employee'}
+      description={isEdit ? 'Update the employee details.' : 'Fill in the details to add a new employee.'}
+      onClose={busy ? () => { } : onCancel}
+      size="lg"
+      footer={
+        <>
+          <button type="button" className="btn btn-secondary" onClick={onCancel} disabled={busy}>
+            Cancel
+          </button>
+          <button type="submit" form="employee-form" className="btn btn-primary" disabled={busy}>
+            {busy ? 'Saving…' : isEdit ? 'Save changes' : 'Add employee'}
+          </button>
+        </>
+      }
+    >
+      <form id="employee-form" className="form-grid" onSubmit={handleSubmit} noValidate>
+        <div className="field full">
+          <label htmlFor="emp-name">Full name</label>
+          <input
+            id="emp-name"
+            className="input"
+            value={values.name}
+            onChange={update('name')}
+            autoFocus
+          />
+        </div>
+
+        <div className="field full">
+          <label htmlFor="emp-email">Email</label>
+          <input
+            id="emp-email"
+            type="email"
+            className="input"
+            value={values.email}
+            onChange={update('email')}
+          />
+        </div>
+
+        <div className="field">
+          <label htmlFor="emp-wage">Current salary (R$)</label>
+          <input
+            id="emp-wage"
+            type="number"
+            className="input"
+            value={values.wage}
+            onChange={update('wage')}
+          />
+        </div>
+
+        <div className="field">
+          <label htmlFor="emp-role">Job role</label>
+          <input
+            id="emp-role"
+            className="input"
+            value={values.jobRole}
+            onChange={update('jobRole')}
+            placeholder="JUNIOR_BACKEND_DEVELOPER"
+          />
+          <span className="hint">Enter the role enum value; the API validates it.</span>
+        </div>
+      </form>
+    </Modal>
+  )
+}
