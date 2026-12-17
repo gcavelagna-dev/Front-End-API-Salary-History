@@ -38,6 +38,8 @@ async function request(path, options = {}) {
   const responseText = await response.text()
   let payload = null
 
+  if (!responseText && response.ok) return null
+
   if (responseText) {
     try {
       payload = JSON.parse(responseText)

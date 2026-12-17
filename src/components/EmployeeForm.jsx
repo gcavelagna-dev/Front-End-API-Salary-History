@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import Modal from './Modal'
+import JobRolePicker from './JobRolePicker'
 
 const emptyForm = { name: '', email: '', wage: '', jobRole: '' }
 
 export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
   const isEdit = Boolean(employee)
+  const [roleError, setRoleError] = useState(false)
   const [values, setValues] = useState(() =>
     employee
       ? {
@@ -21,6 +23,10 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
 
   const handleSubmit = (event) => {
     event.preventDefault()
+    if (!values.jobRole) {
+      setRoleError(true)
+      return
+    }
     onSubmit({
       name: values.name,
       email: values.email,
@@ -64,7 +70,9 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
           <label htmlFor="emp-email">Email</label>
           <input
             id="emp-email"
-            type="email"
+            type="text"
+            inputMode="email"
+            autoComplete="email"
             className="input"
             value={values.email}
             onChange={update('email')}
@@ -87,17 +95,16 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
           />
         </div>
 
-        <div className="field">
-          <label htmlFor="emp-role">Job role</label>
-          <input
-            id="emp-role"
-            className="input"
+        <div className="field full">
+          <span className="field-label">Job role</span>
+          <JobRolePicker
             value={values.jobRole}
-            onChange={update('jobRole')}
-            placeholder="JUNIOR_BACKEND_DEVELOPER"
-            required
+            onChange={(jobRole) => {
+              setValues((current) => ({ ...current, jobRole }))
+              setRoleError(false)
+            }}
           />
-          <span className="hint">Enter the role enum value; the API validates it.</span>
+          {roleError ? <span className="error-text" role="alert">Choose a job role.</span> : null}
         </div>
       </form>
     </Modal>

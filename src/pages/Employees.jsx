@@ -16,6 +16,7 @@ import ConfirmDialog from '../components/ConfirmDialog'
 import { useToast } from '../components/Toast'
 import { usersApi } from '../lib/api'
 import { formatCurrency, initials } from '../lib/format'
+import { formatJobRole } from '../lib/jobRoles'
 
 export default function Employees({ status, onRefresh }) {
   const { push } = useToast()
@@ -183,7 +184,7 @@ export default function Employees({ status, onRefresh }) {
                       </div>
                     </td>
                     <td>
-                      <span className="badge badge-green">{user.jobRole}</span>
+                      <span className="badge badge-green">{formatJobRole(user.jobRole)}</span>
                     </td>
                     <td className="num">{formatCurrency(user.wage)}</td>
                     <td>

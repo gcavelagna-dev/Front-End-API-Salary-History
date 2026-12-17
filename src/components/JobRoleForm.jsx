@@ -1,10 +1,17 @@
 import { useState } from 'react'
 import Modal from './Modal'
+import JobRolePicker from './JobRolePicker'
+
 export default function JobRoleForm({ employee, onSubmit, onCancel, busy }) {
   const [newJobRole, setNewJobRole] = useState('')
+  const [roleError, setRoleError] = useState(false)
 
   const handleSubmit = (event) => {
     event.preventDefault()
+    if (!newJobRole) {
+      setRoleError(true)
+      return
+    }
     onSubmit({ newJobRole })
   }
 
@@ -28,17 +35,17 @@ export default function JobRoleForm({ employee, onSubmit, onCancel, busy }) {
     >
       <form id="job-role-form" onSubmit={handleSubmit}>
         <div className="field">
-          <label htmlFor="role-new">New job role</label>
-          <input
-            id="role-new"
-            className="input"
+          <span className="field-label">New job role</span>
+          <JobRolePicker
             value={newJobRole}
-            onChange={(e) => setNewJobRole(e.target.value)}
-            placeholder="DEVOPS_ENGINEER"
-            required
-            autoFocus
+            currentRole={employee && employee.jobRole}
+            onChange={(jobRole) => {
+              setNewJobRole(jobRole)
+              setRoleError(false)
+            }}
+            disabled={busy}
           />
-          <span className="hint">Enter the role enum value; the API validates it.</span>
+          {roleError ? <span className="error-text" role="alert">Choose a job role.</span> : null}
           <span className="hint">Changing the role does not change the salary.</span>
         </div>
       </form>

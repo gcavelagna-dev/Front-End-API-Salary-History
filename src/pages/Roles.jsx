@@ -6,6 +6,7 @@ import JobRoleForm from '../components/JobRoleForm'
 import { useToast } from '../components/Toast'
 import { usersApi } from '../lib/api'
 import { formatCurrency } from '../lib/format'
+import { formatJobRole } from '../lib/jobRoles'
 
 export default function Roles({ status, groupedByRole, onRefresh, onNavigate }) {
   const { push } = useToast()
@@ -78,7 +79,7 @@ export default function Roles({ status, groupedByRole, onRefresh, onNavigate }) 
             <details className="role-group" key={jobRole} open>
               <summary>
                 <ChevronRight size={16} className="chev" aria-hidden="true" />
-                <span style={{ fontWeight: 600 }}>{jobRole}</span>
+                <span style={{ fontWeight: 600 }}>{formatJobRole(jobRole)}</span>
               </summary>
               <ul>
                 {users.map((user) => (
