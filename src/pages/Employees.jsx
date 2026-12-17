@@ -15,7 +15,7 @@ import JobRoleForm from '../components/JobRoleForm'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { useToast } from '../components/Toast'
 import { usersApi } from '../lib/api'
-import { formatCurrency, initials, formatRoleName } from '../lib/format'
+import { formatCurrency, initials } from '../lib/format'
 
 export default function Employees({ status, onRefresh }) {
   const { push } = useToast()
@@ -30,10 +30,18 @@ export default function Employees({ status, onRefresh }) {
     setLoading(true)
     try {
       const data = await usersApi.list({ page, search })
+      if (
+        !data ||
+        !Array.isArray(data.content) ||
+        typeof data.totalElements !== 'number' ||
+        typeof data.totalPages !== 'number'
+      ) {
+        throw new Error('The API returned an invalid paginated users response.')
+      }
       setPageData({
-        content: data?.content || [],
-        totalElements: data?.totalElements || 0,
-        totalPages: data?.totalPages || 0,
+        content: data.content,
+        totalElements: data.totalElements,
+        totalPages: data.totalPages,
       })
     } catch (err) {
       push(err?.message || 'Could not load employees.', 'error')
@@ -175,7 +183,7 @@ export default function Employees({ status, onRefresh }) {
                       </div>
                     </td>
                     <td>
-                      <span className="badge badge-green">{formatRoleName(user.jobRole)}</span>
+                      <span className="badge badge-green">{user.jobRole}</span>
                     </td>
                     <td className="num">{formatCurrency(user.wage)}</td>
                     <td>

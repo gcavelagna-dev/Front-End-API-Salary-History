@@ -31,7 +31,7 @@ export default function WageRaiseForm({ employee, onSubmit, onCancel, busy }) {
         </>
       }
     >
-      <form id="wage-raise-form" className="form-grid" onSubmit={handleSubmit} noValidate>
+      <form id="wage-raise-form" className="form-grid" onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="raise-percentage">Percentage (%)</label>
           <input
@@ -40,6 +40,8 @@ export default function WageRaiseForm({ employee, onSubmit, onCancel, busy }) {
             className="input"
             value={percentage}
             onChange={(e) => setPercentage(e.target.value)}
+            step="any"
+            required
             autoFocus
           />
         </div>
@@ -51,6 +53,8 @@ export default function WageRaiseForm({ employee, onSubmit, onCancel, busy }) {
             className="input"
             value={appliedBy}
             onChange={(e) => setAppliedBy(e.target.value)}
+            maxLength={120}
+            required
           />
         </div>
 
@@ -61,6 +65,8 @@ export default function WageRaiseForm({ employee, onSubmit, onCancel, busy }) {
             className="textarea"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
+            maxLength={150}
+            required
           />
         </div>
       </form>

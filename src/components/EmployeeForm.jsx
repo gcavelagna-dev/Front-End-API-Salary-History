@@ -46,7 +46,7 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
         </>
       }
     >
-      <form id="employee-form" className="form-grid" onSubmit={handleSubmit} noValidate>
+      <form id="employee-form" className="form-grid" onSubmit={handleSubmit}>
         <div className="field full">
           <label htmlFor="emp-name">Full name</label>
           <input
@@ -54,6 +54,8 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
             className="input"
             value={values.name}
             onChange={update('name')}
+            maxLength={120}
+            required
             autoFocus
           />
         </div>
@@ -66,6 +68,8 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
             className="input"
             value={values.email}
             onChange={update('email')}
+            maxLength={150}
+            required
           />
         </div>
 
@@ -77,6 +81,9 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
             className="input"
             value={values.wage}
             onChange={update('wage')}
+            min="0.01"
+            step="0.01"
+            required
           />
         </div>
 
@@ -88,6 +95,7 @@ export default function EmployeeForm({ employee, onSubmit, onCancel, busy }) {
             value={values.jobRole}
             onChange={update('jobRole')}
             placeholder="JUNIOR_BACKEND_DEVELOPER"
+            required
           />
           <span className="hint">Enter the role enum value; the API validates it.</span>
         </div>

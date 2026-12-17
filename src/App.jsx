@@ -25,15 +25,21 @@ function Shell() {
 
   const [status, setStatus] = useState('loading')
   const [groupedByRole, setGroupedByRole] = useState({})
+  const [groupedError, setGroupedError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
 
   const loadGrouped = useCallback(async () => {
     setStatus('loading')
     try {
       const data = await usersApi.groupedByRole()
-      setGroupedByRole(data || {})
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error('The API returned an invalid grouped-users response.')
+      }
+      setGroupedByRole(data)
+      setGroupedError('')
       setStatus('ready')
-    } catch {
+    } catch (error) {
+      setGroupedError(error?.message || 'Could not load role groups.')
       setStatus('error')
     }
   }, [])
@@ -96,8 +102,7 @@ function Shell() {
             <div className="alert-banner" role="alert">
               <AlertTriangle size={17} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
               <div>
-                <strong>Unable to reach the API.</strong> Check that the backend is running at{' '}
-                <code>{import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'}</code>.{' '}
+                <strong>Could not load role groups.</strong> {groupedError}{' '}
                 <button type="button" className="btn btn-ghost btn-sm" onClick={refresh} style={{ padding: '0 4px' }}>
                   Try again
                 </button>

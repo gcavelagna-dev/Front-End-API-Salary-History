@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import Modal from './Modal'
-import { formatRoleName } from '../lib/format'
-
 export default function JobRoleForm({ employee, onSubmit, onCancel, busy }) {
   const [newJobRole, setNewJobRole] = useState('')
 
@@ -14,7 +12,7 @@ export default function JobRoleForm({ employee, onSubmit, onCancel, busy }) {
     <Modal
       title="Change job role"
       description={
-        employee ? `${employee.name} · current role: ${formatRoleName(employee.jobRole)}` : undefined
+        employee ? `${employee.name} · current role: ${employee.jobRole}` : undefined
       }
       onClose={busy ? () => { } : onCancel}
       footer={
@@ -28,7 +26,7 @@ export default function JobRoleForm({ employee, onSubmit, onCancel, busy }) {
         </>
       }
     >
-      <form id="job-role-form" onSubmit={handleSubmit} noValidate>
+      <form id="job-role-form" onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="role-new">New job role</label>
           <input
@@ -37,6 +35,7 @@ export default function JobRoleForm({ employee, onSubmit, onCancel, busy }) {
             value={newJobRole}
             onChange={(e) => setNewJobRole(e.target.value)}
             placeholder="DEVOPS_ENGINEER"
+            required
             autoFocus
           />
           <span className="hint">Enter the role enum value; the API validates it.</span>

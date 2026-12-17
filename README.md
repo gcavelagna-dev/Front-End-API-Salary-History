@@ -6,13 +6,15 @@ This project serves solely as the interface layer. It collects data from forms, 
 
 Configure `VITE_API_BASE_URL` to point to the API. The default value is `http://localhost:8080/api`.
 
-## Endpoints Used
+## Endpoints consumed by this frontend
 
-- `GET /users` — listing, searching, and pagination
+- `GET /users?page={page}&search={term}` — listing, searching, and pagination
 - `GET /users/grouped-by-role` — employees grouped by job role
 - `POST /users` and `PUT /users/{id}` — creation and updates
 - `DELETE /users/{id}` — deletion
 - `PUT /users/{id}/wage-raise` — salary increase
 - `PATCH /users/{id}/job-role` — job role change
 
-The form submits job roles as enum values ​​accepted by the API; the backend validates these values. The interface does not perform calculations for salary increases or compensation metrics. A history of salary increases is not displayed, as the current API does not provide an endpoint to retrieve it.
+The backend also exposes `GET /users/{id}` and `GET /users/{id}/wage-history`; this frontend currently has no screens that consume those endpoints.
+
+The forms submit the backend's field names and send job roles as enum values accepted by the API. Browser-native checks provide basic form feedback; domain validation, normalization, salary calculations, and persistence remain backend responsibilities. Salary history is not currently displayed, although the API provides the endpoint above. Salary-raise notifications are handled by the backend; the frontend does not depend on Mailpit.

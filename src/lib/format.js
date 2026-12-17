@@ -12,12 +12,3 @@ export const initials = (name = '') =>
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join('')
-
-export const formatRoleName = (role) => {
-  if (!role) return '—'
-  return role
-    .toLowerCase()
-    .split('_')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ')
-}

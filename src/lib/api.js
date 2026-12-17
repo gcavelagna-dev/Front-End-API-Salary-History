@@ -35,13 +35,27 @@ async function request(path, options = {}) {
   if (response.status === 204) return null
 
   const contentType = response.headers.get('content-type') || ''
-  const payload = contentType.includes('application/json') ? await response.json().catch(() => null) : null
+  const responseText = await response.text()
+  let payload = null
+
+  if (responseText) {
+    try {
+      payload = JSON.parse(responseText)
+    } catch {
+      payload = responseText
+    }
+  }
 
   if (!response.ok) {
     const message =
-      (payload && (payload.message || payload.error || payload.detail)) ||
+      (payload && typeof payload === 'object' && (payload.message || payload.error || payload.detail)) ||
+      (typeof payload === 'string' && payload.trim()) ||
       `Request failed with status ${response.status}.`
     throw new ApiError(message, response.status, payload)
+  }
+
+  if (!contentType.includes('application/json') || !payload || typeof payload !== 'object') {
+    throw new ApiError('The API returned an invalid JSON response.', response.status, payload)
   }
 
   return payload
